@@ -5,6 +5,7 @@ Every doc in this repository, with one line about it.
 | Doc | What it covers |
 | --- | --- |
 | [Contributing](../CONTRIBUTING.md) | What a pull request contains, risk levels and reviews |
+| [Pull request automation](pull-request-automation.md) | Size and risk labels, the AI review and the merge |
 | [Security policy](../SECURITY.md) | How to report a security problem |
 
 How acasa itself works is described in the `acasa` repository.
