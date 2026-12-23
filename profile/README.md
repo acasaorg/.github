@@ -17,8 +17,8 @@ acasa turns a Linux server into a home cloud: apps, files, backups and remote ac
 
 | Repository | What it is | State |
 | --- | --- | --- |
-| [`acasa`](https://github.com/acasaorg/acasa) | The server: core programs, web interface, installer and plugin SDK | Started. The programs only start and stop |
-| [`acasa-apps`](https://github.com/acasaorg/acasa-apps) | The app catalogue and its upgrade tests | Started. One example app |
+| [`acasa`](https://github.com/acasaorg/acasa) | The server: core programs, web interface, installer and plugin SDK | Started. The programs start, stop and answer health checks. No installer or SDK yet |
+| [`acasa-apps`](https://github.com/acasaorg/acasa-apps) | The app catalogue and its upgrade tests | Started. One example app, no upgrade tests yet |
 
 **Clients**
 
@@ -31,7 +31,7 @@ acasa turns a Linux server into a home cloud: apps, files, backups and remote ac
 
 | Repository | What it is | State |
 | --- | --- | --- |
-| [`acasa-plugin-sdk`](https://github.com/acasaorg/acasa-plugin-sdk) | Go SDK and contracts for plugins | Not started. Lives in `acasa` for now |
+| [`acasa-plugin-sdk`](https://github.com/acasaorg/acasa-plugin-sdk) | Go SDK and contracts for plugins | Not started. Will begin inside `acasa` |
 | [`acasa-plugins`](https://github.com/acasaorg/acasa-plugins) | Signed list of plugins | Not started |
 
 **Shared**
