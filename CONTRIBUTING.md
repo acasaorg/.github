@@ -27,7 +27,7 @@ The changed files decide the level, and the highest level wins.
 
 | Level | Files in `acasa` | Before merging |
 | --- | --- | --- |
-| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing, and files that decide how a change is checked | All checks, full VM tests, an AI review, and the owner merges |
+| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing, `docs/architecture`, and files that decide how a change is checked | All checks, full VM tests, an AI review, and the owner merges |
 | **Yellow** | API contract, plugin contract, gateway, apps, remote access, dependencies, and everything not named here | All checks and one AI review |
 | **Green** | Web screens, interface texts, docs, tests | All checks and one AI review |
 

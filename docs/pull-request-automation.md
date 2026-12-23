@@ -26,7 +26,7 @@ A new commit starts all of this again. If the review fails or gives no clear ans
 
 The sizes are Silo's. All files count, including lockfiles. Size says how much there is to read, not how important it is.
 
-`risk/red`, `risk/yellow` and `risk/green` follow the [contribution guide](../CONTRIBUTING.md#how-risky-is-the-change). A file that no rule names is yellow. Files that decide how a change is checked are red: everything in the top folder except a short list, everything whose name starts with a dot, and settings such as `Makefile` and `AGENTS.md` in any folder.
+`risk/red`, `risk/yellow` and `risk/green` follow the [contribution guide](../CONTRIBUTING.md#how-risky-is-the-change). A file that no rule names is yellow. Files that decide how a change is checked are red: everything in the top folder except a short list, everything whose name starts with a dot, settings such as `Makefile` and `AGENTS.md` in any folder, and `docs/architecture/`, because reviews judge by it.
 
 | To do this | Do that |
 | --- | --- |

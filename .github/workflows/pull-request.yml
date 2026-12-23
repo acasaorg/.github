@@ -42,15 +42,15 @@ jobs:
           # Matched without regard to case. Data and root programs, everything whose name
           # starts with a dot, and what decides how a change is checked or reviewed.
           RED: >-
-            ^internal/(storage|backup|accounts|updates|hostd|filed|updater|platform)/|^cmd/acasa-(hostd|filed|updater)/|(^|/)migrations/|^installer/|(^|/)signing|(^|/)\.|(^|/)mise/|^tools/|(^|/)(gnu)?makefile$|\.mk$|(^|/)(agents|claude)[^/]*\.md$|(^|/)(mise|bunfig|lychee|osv-scanner)[^/]*\.toml$|(^|/)(tsconfig|renovate)[^/]*\.json$|\.config\.[a-z]+$|(^|/)go\.work
+            ^internal/(storage|backup|accounts|updates|hostd|filed|updater|platform)/|^cmd/acasa-(hostd|filed|updater)/|(^|/)migrations/|^installer/|(^|/)signing|(^|/)\.|(^|/)mise/|^tools/|(^|/)(gnu)?makefile$|\.mk$|(^|/)(agents|claude)[^/]*\.md$|(^|/)(mise|bunfig|lychee|osv-scanner)[^/]*\.toml$|(^|/)(tsconfig|renovate)[^/]*\.json$|\.config\.[a-z]+$|(^|/)go\.work|^docs/architecture/
           # Tools look for their settings in the top folder, so a file there is red unless it is one of these.
-          TOP: '^(README|CONTRIBUTING|SECURITY)\.md$|^LICENSE$|^go\.(mod|sum)$|^package\.json$|^bun\.lock$|^glossary\.csv$|/'
+          TOP: '^README\.md$|^LICENSE$|^go\.(mod|sum)$|^package\.json$|^bun\.lock$|^glossary\.csv$|/'
           # Only these are green. Every other file is yellow, also one that nobody thought of.
           GREEN: '\.md$|^web/src/|^catalog/|^glossary\.csv$|^style/|_test\.go$|\.test\.tsx?$|^LICENSE$'
         run: |
           pr=$(gh api "repos/$GH_REPO/pulls/$NUMBER")
-          if [ "$(jq -r .head.sha <<< "$pr")" != "$HEAD" ]; then
-            echo '::notice::Skipped: a newer commit exists.'
+          if [ "$(jq -r '"\(.head.sha) \(.base.ref)"' <<< "$pr")" != "$HEAD main" ]; then
+            echo '::notice::Skipped: not for main, or a newer commit exists.'
             exit 0
           fi
           lines=$(jq '.additions + .deletions' <<< "$pr")
@@ -127,7 +127,7 @@ jobs:
           mkdir -p .review/head
           export GIT_INDEX_FILE=.review/index
           git -c core.quotePath=false ls-tree -r "$HEAD" | grep '^100' \
-            | grep -viE '[[:space:]/](claude|agents)[^/]*\.md"?$|[[:space:]/]\.(claude|agents)/|[[:space:]/]\.mcp\.json$' \
+            | grep -viE '["[:space:]/](claude|agents)[^/]*\.md"?$|["[:space:]/]\.(claude|agents)/|["[:space:]/]\.mcp\.json$' \
             | git update-index --index-info
           git checkout-index --all --prefix=.review/head/
       # The diff belongs to exactly the commit that is merged later. Bots quote
