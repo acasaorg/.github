@@ -13,6 +13,32 @@ acasa turns a Linux server into a home cloud: apps, files, backups and remote ac
 
 ## Projects
 
-| Repository | What it is |
-| --- | --- |
-| [`.github`](https://github.com/acasaorg/.github) | This page, the contribution guide, issue forms and shared checks |
+**Server**
+
+| Repository | What it is | State |
+| --- | --- | --- |
+| [`acasa`](https://github.com/acasaorg/acasa) | The server: core programs, web interface, installer and plugin SDK | Started. The programs only start and stop |
+| [`acasa-apps`](https://github.com/acasaorg/acasa-apps) | The app catalogue and its upgrade tests | Started. One example app |
+
+**Clients**
+
+| Repository | What it is | State |
+| --- | --- | --- |
+| [`acasa-android`](https://github.com/acasaorg/acasa-android) | Android companion app | Not started |
+| [`acasa-apple`](https://github.com/acasaorg/acasa-apple) | iPhone and iPad companion app | Not started |
+
+**Plugins**
+
+| Repository | What it is | State |
+| --- | --- | --- |
+| [`acasa-plugin-sdk`](https://github.com/acasaorg/acasa-plugin-sdk) | Go SDK and contracts for plugins | Not started. Lives in `acasa` for now |
+| [`acasa-plugins`](https://github.com/acasaorg/acasa-plugins) | Signed list of plugins | Not started |
+
+**Shared**
+
+| Repository | What it is | State |
+| --- | --- | --- |
+| [`.github`](https://github.com/acasaorg/.github) | This page, the contribution guide, issue forms and shared checks | In use |
+| [`acasa-translations`](https://github.com/acasaorg/acasa-translations) | Every interface text, in every language | Started. English and Romanian test texts |
+| [`acasa-website`](https://github.com/acasaorg/acasa-website) | Website and user manual | Not started |
+| [`acasa-os`](https://github.com/acasaorg/acasa-os) | Read-only Debian image | Not started |
