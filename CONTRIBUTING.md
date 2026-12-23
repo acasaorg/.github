@@ -6,7 +6,7 @@ Thank you for helping. acasa is in early development, so parts of this guide des
 
 - Read the `AGENTS.md` of the repository you are changing. Its rules apply to people and to coding agents.
 - Found a security problem? Follow the [security policy](SECURITY.md).
-- For a new feature, open an issue first. Work starts when the owner labels it `accepted`.
+- For a new feature, open an issue with the feature form first. Work starts when the owner labels it `accepted`. [Issues](docs/issues.md) explains the way from an idea to code.
 
 ## What a pull request contains
 
@@ -42,5 +42,6 @@ The changed files decide the level, and the highest level wins.
 ## Working with coding agents
 
 - Each agent works on its own branch in its own git worktree. Never two agents in the same folder.
-- `AGENTS.md` is the only rules file. Don't add a `CLAUDE.md`, because Claude Code then stops reading `AGENTS.md`.
+- `AGENTS.md` is the only rules file, for Claude Code, Antigravity and opencode alike. Don't add a `CLAUDE.md`, because Claude Code then stops reading `AGENTS.md`.
+- Which tool does what is in [Building with AI](https://github.com/acasaorg/acasa/blob/main/docs/architecture/ai-development.md).
 - Agents never touch signing keys, releases, rulesets or repository settings.
