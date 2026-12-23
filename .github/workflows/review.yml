@@ -17,6 +17,7 @@ jobs:
     name: Pull request
     if: ${{ github.event.workflow_run.event == 'pull_request' }}
     permissions:
+      actions: write
       contents: write
       issues: write
       pull-requests: write
