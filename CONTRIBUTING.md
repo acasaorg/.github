@@ -27,11 +27,11 @@ The changed files decide the level, and the highest level wins.
 
 | Level | Files in `acasa` | Before merging |
 | --- | --- | --- |
-| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing, `docs/architecture`, and files that decide how a change is checked | All checks, full VM tests, an AI review, and the owner merges |
+| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing, `docs/architecture`, and files that decide how a change is checked | All checks, full VM tests, and an AI review that takes extra care |
 | **Yellow** | API contract, plugin contract, gateway, apps, remote access, dependencies, and everything not named here | All checks and one AI review |
 | **Green** | Web screens, interface texts, docs, tests | All checks and one AI review |
 
-*Being set up:* a workflow sets the level as a label, next to a label for the size. After the checks pass, an AI reviews the pull request, and merges green and yellow ones when nothing must be fixed. [Pull request automation](docs/pull-request-automation.md) says how, and how to stop it. The VM tests arrive with step 1 of the build order.
+*Being set up:* a workflow sets the level as a label, next to a label for the size. After the checks pass, an AI reviews the pull request, and merges it when nothing must be fixed. That includes red ones. [Pull request automation](docs/pull-request-automation.md) says how, and how to stop it. The VM tests arrive with step 1 of the build order.
 
 ## Reviews
 
