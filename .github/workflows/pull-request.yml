@@ -42,7 +42,7 @@ jobs:
           # Matched without regard to case. Data and root programs, everything whose name
           # starts with a dot, and what decides how a change is checked or reviewed.
           RED: >-
-            ^internal/(storage|backup|accounts|updates|hostd|filed|updater|platform)/|^cmd/acasa-(hostd|filed|updater)/|(^|/)migrations/|^installer/|(^|/)signing|(^|/)\.|(^|/)mise/|^tools/|(^|/)(gnu)?makefile$|\.mk$|(^|/)(agents|claude)[^/]*\.md$|(^|/)(mise|bunfig|lychee|osv-scanner)[^/]*\.toml$|(^|/)(tsconfig|renovate)[^/]*\.json$|\.config\.[a-z]+$|(^|/)go\.work|^docs/architecture/
+            ^internal/(storage|backup|accounts|updates|hostd|filed|updater|platform)/|^cmd/acasa-(hostd|filed|updater)/|(^|/)migrations/|^install(er)?/|(^|/)signing|(^|/)\.|(^|/)mise/|^tools/|(^|/)(gnu)?makefile$|\.mk$|(^|/)(agents|claude)[^/]*\.md$|(^|/)(mise|bunfig|lychee|osv-scanner)[^/]*\.toml$|(^|/)(tsconfig|renovate)[^/]*\.json$|\.config\.[a-z]+$|(^|/)go\.work|^docs/architecture/
           # Tools look for their settings in the top folder, so a file there is red unless it is one of these.
           TOP: '^README\.md$|^LICENSE$|^go\.(mod|sum)$|^package\.json$|^bun\.lock$|^glossary\.csv$|/'
           # Only these are green. Every other file is yellow, also one that nobody thought of.
