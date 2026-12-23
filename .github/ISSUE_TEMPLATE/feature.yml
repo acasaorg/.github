@@ -1,0 +1,60 @@
+name: Feature
+description: Something new that acasa should do. One issue per feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is what a person or an agent builds from. Read the [version 1 scope](https://github.com/acasaorg/acasa/blob/main/docs/architecture/v1-scope.md) and the [non-goals](https://github.com/acasaorg/acasa/blob/main/docs/non-goals.md) first. Work starts when the owner adds the label `accepted`.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What can somebody do afterwards that they can't do now, and who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What should not be built, even if it seems to belong to it?
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: How can it fail?
+      description: Each failure, what the user sees, and how it recovers. Think of power cuts, full disks, no internet and lost data.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How do we know it works?
+      description: Steps or tests that anybody can repeat.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part does it touch?
+      multiple: true
+      options:
+        - storage
+        - files
+        - apps
+        - backup
+        - remote
+        - accounts
+        - web
+        - updates
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Docs and design
+      description: |
+        Link the architecture doc that describes this part. Storage, backup, accounts, updates and programs with root rights also need a design note in `docs/design/` that is agreed before any code.
+    validations:
+      required: true
