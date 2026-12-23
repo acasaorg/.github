@@ -31,4 +31,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           actionlint
-          zizmor .
+          # zizmor's online checks look up every repository that a workflow uses.
+          # The token of a private repository can't read this one while it is
+          # private too, so private repositories get the offline checks only.
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true ]; then
+            zizmor --offline .
+          else
+            zizmor .
+          fi
