@@ -27,16 +27,16 @@ The changed files decide the level, and the highest level wins.
 
 | Level | Files in `acasa` | Before merging |
 | --- | --- | --- |
-| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing | All checks, full VM tests, review by a second AI tool, and the owner reads every line |
-| **Yellow** | API contract, plugin contract, gateway, apps, remote access, new dependencies | All checks, one AI review, the owner reads the description and main files |
-| **Green** | Web screens, interface texts, docs, tests, patch updates | All checks and one AI review without open findings |
+| **Red** | Storage, backup, accounts, updates, `acasa-hostd`, `acasa-filed`, `acasa-updater`, migrations, installer, `.github`, signing, `docs/architecture`, and files that decide how a change is checked | All checks, full VM tests, an AI review, and the owner merges |
+| **Yellow** | API contract, plugin contract, gateway, apps, remote access, dependencies, and everything not named here | All checks and one AI review |
+| **Green** | Web screens, interface texts, docs, tests | All checks and one AI review |
 
-*Arrives with step 1 of the build order:* a workflow that sets the level, the VM tests and the automatic AI review. Until then the owner decides the level and reviews by hand.
+*Being set up:* a workflow sets the level as a label, next to a label for the size. After the checks pass, an AI reviews the pull request, and merges green and yellow ones when nothing must be fixed. [Pull request automation](docs/pull-request-automation.md) says how, and how to stop it. The VM tests arrive with step 1 of the build order.
 
 ## Reviews
 
-- The tool that wrote the code does not review it. Work by Claude Code is reviewed by Antigravity, and the other way round, because different models miss different things.
-- An AI review never approves or merges. Its open findings block a merge until they are fixed or answered.
+- The review is always a fresh run that did not write the change. For work by Claude Code, a second look by Antigravity is still welcome, because different models miss different things.
+- What the review says must be fixed blocks the merge of that commit. The next review checks that it is fixed.
 - Pull requests from forks get no automatic AI review, because GitHub withholds secrets from forks. The owner reads the diff first and then starts a review by hand.
 
 ## Working with coding agents
