@@ -1,6 +1,6 @@
 # Pull request automation
 
-A workflow labels each pull request by size and risk. After the checks pass, an AI reviews it, and merges it when nothing must be fixed. Red changes are reviewed too, but the owner merges them. The workflow is [`pull-request.yml`](../.github/workflows/pull-request.yml).
+A workflow labels each pull request by size and risk. After the checks pass, an AI reviews it, and merges it when nothing must be fixed. That includes red changes, by decision of the owner on 23 December 2026. The workflow is [`pull-request.yml`](../.github/workflows/pull-request.yml).
 
 **Not proven yet.** It has never run on GitHub. The review and the merge start once the secret below exists. So far only this repository calls the workflow. The others follow after it has worked here.
 
@@ -9,7 +9,7 @@ A workflow labels each pull request by size and risk. After the checks pass, an 
 1. **CI starts:** the labels are set again from the current changes.
 2. **CI passes:** Claude reads the description, the whole diff and the code around it. It can only read.
 3. **The review is posted** as a comment, with what must be fixed.
-4. **Approved, and green or yellow:** the pull request is squash merged, only at the exact commit that was reviewed. Then the checks run on `main`.
+4. **Approved, and nothing must be fixed:** the pull request is squash merged, only at the exact commit that was reviewed. Then the checks run on `main`.
 
 A new commit starts all of this again. If the review fails or gives no clear answer, nothing is merged.
 
@@ -40,15 +40,16 @@ The review needs a token of a Claude subscription, stored as the secret `CLAUDE_
 ## Safety
 
 - The workflow always comes from `main`, so a pull request can't change how it is reviewed.
-- The checks do come from the pull request. That is why files that decide them are red, and never merged automatically. Scripts in `package.json` and the tests themselves are the exception, so the reviewer is told to look at those.
+- The checks do come from the pull request. So a pull request can weaken the checks that should catch it. Files that decide them are red, and the reviewer is told to look for weaker checks, tests and scripts. **Nothing but that review stops such a change.** Add `hold` to read one yourself first.
 - The job with the Claude token can only read files in its own folder. The job that can merge runs no AI, and no code from the pull request.
 - Rules for AI tools that a pull request brings are removed before the review, and count only as part of the diff.
 - A commit that once got "changes needed" is never merged automatically, also not after a second review. The review of a newer commit gets the earlier findings, to check that they are fixed.
 - Pull requests from forks are neither labelled, reviewed nor merged here. The owner does that by hand.
-- Text in a pull request can still try to talk the AI into approving. Red changes are out of its reach, and any other merge can be reverted.
+- Text in a pull request can still try to talk the AI into approving. A merge can be reverted. Data that a server lost through a released version can't.
 
 ## Known limits
 
-- Updates of pinned tools and actions are red, so the owner merges those too.
+- The VM tests for red changes don't exist yet, so no test catches a mistake with disks or backups.
+- GitHub may refuse to let this token merge changes to workflow files. Then the owner merges those.
 - Two pull requests can each pass and still break `main` together. The checks on `main` after each merge show it, but don't prevent it. A merge queue needs a public repository or a paid plan.
 - Silo's own setup differs: other AI services comment on its pull requests, and a person merges them.
