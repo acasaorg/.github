@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in acasa is broken
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is it a security problem?** Don't report it here. Follow the [security policy](https://github.com/acasaorg/.github/blob/main/SECURITY.md).
+  - type: dropdown
+    id: damage
+    attributes:
+      label: What is the damage?
+      description: This decides the priority.
+      options:
+        - Data was lost, or the server doesn't start (P0)
+        - A main feature is broken and there is no way around it (P1)
+        - Something is broken, but there is a way around it (P2)
+        - It is small or cosmetic (P3)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part is affected?
+      options:
+        - storage
+        - files
+        - apps
+        - backup
+        - remote
+        - accounts
+        - web
+        - updates
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Open ...
+        2. Press ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: acasa version or commit
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Server system
+      placeholder: Debian 13, amd64
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Output of `acasa diag`
+      description: It removes private details. Read it before you paste it. If your version doesn't have this command yet, say so.
+      render: text
+    validations:
+      required: true

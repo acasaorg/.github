@@ -1,0 +1,6 @@
+# actionlint 1.7.12 doesn't know GitHub's "$/" syntax for files in the same
+# repository (July 2026). Remove this when a release supports it.
+paths:
+  .github/workflows/ci.yml:
+    ignore:
+      - 'reusable workflow call "\$/\.github/workflows/[a-z]+\.yml" at "uses" is not following the format'

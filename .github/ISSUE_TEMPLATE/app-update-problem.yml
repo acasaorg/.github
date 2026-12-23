@@ -1,0 +1,61 @@
+name: App update problem
+description: An app stopped working or lost data after an update
+labels: [apps]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App name
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version before and after the update
+      placeholder: 1.2.3 to 1.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: damage
+    attributes:
+      label: What is the damage?
+      description: This decides the priority.
+      options:
+        - Data was lost (P0)
+        - The app doesn't work and there is no way around it (P1)
+        - The app works, but something in it is broken (P2)
+        - It is small or cosmetic (P3)
+    validations:
+      required: true
+  - type: dropdown
+    id: rollback
+    attributes:
+      label: Did acasa go back to the old version?
+      options:
+        - Yes, and the app works again
+        - Yes, but the app still doesn't work
+        - "No"
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Server system
+      placeholder: Debian 13, amd64
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Output of `acasa diag`
+      description: It removes private details. Read it before you paste it. If your version doesn't have this command yet, say so.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,40 @@
+name: App request
+description: Ask for an app to be added to the catalogue
+labels: [apps]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to its source code
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you use it for?
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Does it need special access?
+      description: For example privileged mode, host networking, the Docker socket, a GPU or a USB device.
+    validations:
+      required: true
+  - type: dropdown
+    id: maintain
+    attributes:
+      label: Would you help maintain it?
+      description: An app is added only when it has a maintainer.
+      options:
+        - Yes, I can maintain it
+        - I can test updates on my server
+        - "No"
+    validations:
+      required: true
