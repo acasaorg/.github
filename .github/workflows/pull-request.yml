@@ -219,7 +219,7 @@ jobs:
           pr=$(gh api "repos/$GH_REPO/pulls/$NUMBER")
           jq -e '.base.ref == "main" and .draft == false' <<< "$pr" > /dev/null || stop 'a draft, or not for main.'
           jq -e 'any(.labels[]; .name == "hold") | not' <<< "$pr" > /dev/null || stop 'the label "hold" is set.'
-          [ -n "$RISK" ] || stop 'the risk level is missing.'
+          case "$RISK" in green | yellow | red) ;; *) stop 'the risk level is missing or unknown.' ;; esac
 
           gh pr merge "$NUMBER" --squash --match-head-commit "$HEAD"
           # GitHub starts no checks for a merge by this token, so start them on main here.

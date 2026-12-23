@@ -49,6 +49,7 @@ The review needs a token of a Claude subscription, stored as the secret `CLAUDE_
 
 ## Known limits
 
+- Updates of pinned tools and actions are red, and now also merge on the AI review alone.
 - The VM tests for red changes don't exist yet, so no test catches a mistake with disks or backups.
 - GitHub may refuse to let this token merge changes to workflow files. Then the owner merges those.
 - Two pull requests can each pass and still break `main` together. The checks on `main` after each merge show it, but don't prevent it. A merge queue needs a public repository or a paid plan.
