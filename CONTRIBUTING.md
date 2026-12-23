@@ -36,7 +36,7 @@ The changed files decide the level, and the highest level wins.
 ## Reviews
 
 - The review is always a fresh run that did not write the change. For work by Claude Code, a second look by Antigravity is still welcome, because different models miss different things.
-- What the review says must be fixed blocks the merge until a new commit fixes it.
+- What the review says must be fixed blocks the merge of that commit. The next review checks that it is fixed.
 - Pull requests from forks get no automatic AI review, because GitHub withholds secrets from forks. The owner reads the diff first and then starts a review by hand.
 
 ## Working with coding agents

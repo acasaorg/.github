@@ -26,7 +26,7 @@ A new commit starts all of this again. If the review fails or gives no clear ans
 
 The sizes are Silo's. All files count, including lockfiles. Size says how much there is to read, not how important it is.
 
-`risk/red`, `risk/yellow` and `risk/green` follow the [contribution guide](../CONTRIBUTING.md#how-risky-is-the-change). A file that no rule names is yellow. Files that decide how a change is checked, such as `Makefile`, `AGENTS.md` and linter settings, are red.
+`risk/red`, `risk/yellow` and `risk/green` follow the [contribution guide](../CONTRIBUTING.md#how-risky-is-the-change). A file that no rule names is yellow. Files that decide how a change is checked are red: everything in the top folder except a short list, everything whose name starts with a dot, and settings such as `Makefile` and `AGENTS.md` in any folder.
 
 | To do this | Do that |
 | --- | --- |
@@ -40,14 +40,15 @@ The review needs a token of a Claude subscription, stored as the secret `CLAUDE_
 ## Safety
 
 - The workflow always comes from `main`, so a pull request can't change how it is reviewed.
-- The checks do come from the pull request. That is why every change to them is red, and never merged automatically. Scripts in `package.json` and the tests themselves are the exception, so the reviewer is told to look at those.
+- The checks do come from the pull request. That is why files that decide them are red, and never merged automatically. Scripts in `package.json` and the tests themselves are the exception, so the reviewer is told to look at those.
 - The job with the Claude token can only read files in its own folder. The job that can merge runs no AI, and no code from the pull request.
 - Rules for AI tools that a pull request brings are removed before the review, and count only as part of the diff.
-- A commit that once got "changes needed" is never merged automatically, also not after a second review.
+- A commit that once got "changes needed" is never merged automatically, also not after a second review. The review of a newer commit gets the earlier findings, to check that they are fixed.
 - Pull requests from forks are neither labelled, reviewed nor merged here. The owner does that by hand.
 - Text in a pull request can still try to talk the AI into approving. Red changes are out of its reach, and any other merge can be reverted.
 
 ## Known limits
 
+- Updates of pinned tools and actions are red, so the owner merges those too.
 - Two pull requests can each pass and still break `main` together. The checks on `main` after each merge show it, but don't prevent it. A merge queue needs a public repository or a paid plan.
 - Silo's own setup differs: other AI services comment on its pull requests, and a person merges them.
