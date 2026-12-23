@@ -8,6 +8,7 @@ How the repositories of acasa are set up, and what has to happen before they bec
 - Never overwrite or delete an existing repository. Create one only after a clear yes from the owner.
 - New repositories start private. The owner makes them public after settling the name.
 - Settings: squash merge only, branches deleted after merging, Actions tokens read-only by default.
+- Pin shared workflows to a commit on `main` of this repository, never to one on a branch. After a branch is merged and deleted, GitHub no longer starts checks that point to its commits.
 - Everything is public on GitHub in the end, in one organisation, [acasaorg](https://github.com/acasaorg).
 
 **READMEs** are short, honest about the state of the project, and without invented screenshots, badges or feature claims.
