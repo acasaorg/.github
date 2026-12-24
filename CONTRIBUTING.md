@@ -31,13 +31,13 @@ The changed files decide the level, and the highest level wins.
 | **Yellow** | API contract, plugin contract, gateway, apps, remote access, dependencies, and everything not named here | All checks and one AI review |
 | **Green** | Web screens, interface texts, docs, tests | All checks and one AI review |
 
-*Being set up:* a workflow sets the level as a label, next to a label for the size. After the checks pass, an AI reviews the pull request, and merges it when nothing must be fixed. That includes red ones. [Pull request automation](docs/pull-request-automation.md) says how, and how to stop it. The VM tests arrive with step 1 of the build order.
+A script sets the level as a label, next to a label for the size. Checks, the AI review and the merge all run on the owner's computer, never on GitHub Actions. A pull request is merged when the checks passed and the review finds nothing that must be fixed. That includes red ones. [Pull request automation](docs/pull-request-automation.md) says how, and how to stop it.
 
 ## Reviews
 
 - The review is always a fresh run that did not write the change. For work by Claude Code, a second look by Antigravity is still welcome, because different models miss different things.
 - What the review says must be fixed blocks the merge of that commit. The next review checks that it is fixed.
-- Pull requests from forks get no automatic AI review, because GitHub withholds secrets from forks. The owner reads the diff first and then starts a review by hand.
+- Pull requests from forks are not checked automatically, because their code would run on the owner's computer. The owner reads the diff first, and it runs only inside a virtual machine.
 
 ## Working with coding agents
 

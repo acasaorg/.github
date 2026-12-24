@@ -1,11 +1,10 @@
-.PHONY: check workflows links secrets
+.PHONY: check scripts links secrets
 
-# Everything that can be checked on your own machine.
-check: workflows links secrets
+# Everything runs on your own computer, nothing on GitHub Actions.
+check: scripts links secrets
 
-workflows:
-	actionlint
-	zizmor --offline .
+scripts:
+	shellcheck tools/*.sh
 
 links:
 	lychee --offline --include-fragments --no-progress '**/*.md'
