@@ -6,7 +6,7 @@ How a pull request is checked, reviewed and merged, in every repository.
 
 ## From opening to merging
 
-Run the script from this repository, on its newest `main`. It stops when it differs from there. It needs `git`, `gh`, `jq` and `mise`, and works for Claude Code, Antigravity, opencode and people alike.
+Run the script from this repository, on its newest `main`. It stops when it differs from there. It needs `git`, `gh`, `jq`, `perl` and `mise`, and works for Claude Code, Antigravity, opencode and people alike.
 
 1. **Check it:** `tools/pull-request.sh check acasa 12` sets the labels. Then it merges the change with the newest `main` in a separate copy under `~/.cache/acasa-checks`, and runs [`checks.sh`](../tools/checks.sh) there. The result appears on the pull request as `Checks`.
 2. **Review it:** an AI run that did not write the change reads the description, the whole diff and the code around it, by the [rules below](#what-the-review-looks-for). It writes its findings into a file, and `tools/pull-request.sh review acasa 12 <commit> approved review.md` posts them. With something that must be fixed, it is `changes` and not `approved`.
@@ -50,6 +50,7 @@ The sizes are Silo's. All files count, including lockfiles. Size says how much t
 ## Known limits
 
 - Checks run only while the owner's computer is on.
+- Nothing looks for new vulnerabilities by itself. They are noticed when somebody runs the checks.
 - **The rules are kept by the script, not by GitHub.** Private repositories on the free plan can't require a check, so whoever has write access can go around it.
 - Somebody who merges on GitHub in the same seconds as the script gets past the check against the newest `main`.
 - The title and the description can still change after the review, and the commit message comes from them.

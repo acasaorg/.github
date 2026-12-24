@@ -139,7 +139,7 @@ merge)
   if [ "$(field .user.login)" = 'renovate[bot]' ]; then
     message='Update of a dependency by Renovate.'
   else
-    message=$(field '.body // ""' | tr -d '\r' | sed '/<!--/,/-->/d' \
+    message=$(field '.body // ""' | tr -d '\r' | perl -0pe 's/<!--.*?-->//gs' \
       | awk '/^```/{code = !code} !code && /^## /{keep = /^## +(Problem|Approach):? *$/} keep')
     grep -qv '^## \|^ *$' <<< "$message" || stop 'The description has no text under "## Problem" and "## Approach".'
   fi
