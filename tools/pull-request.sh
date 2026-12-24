@@ -18,6 +18,20 @@ tools=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 action=$1 repo=acasaorg/$2 number=$3
 [[ $2 =~ ^[a-z.-]+$ && $number =~ ^[0-9]+$ ]] || usage
 
+# The rules come from main, so that a pull request can't change its own.
+git -C "$tools" fetch --quiet origin main
+if git -C "$tools" cat-file -e origin/main:tools/pull-request.sh 2> /dev/null; then
+  git -C "$tools" diff --quiet origin/main -- . || stop 'This script is not the one on main. Switch the .github repository to its newest main.'
+fi
+
+# One check or merge of a repository at a time, also between several AI tools.
+copy=${XDG_CACHE_HOME:-$HOME/.cache}/acasa-checks/$2
+mkdir -p "$(dirname "$copy")"
+if [ "$action" != review ]; then
+  exec 9> "$copy.lock"
+  flock -n 9 || stop "Another check or merge of $2 is running. Try again when it is done."
+fi
+
 pr=$(gh api "repos/$repo/pulls/$number")
 field() { jq -r "$1" <<< "$pr"; }
 head=$(field .head.sha)
@@ -72,16 +86,14 @@ case $action in
 check)
   label
   # A copy of its own, so that nobody's unfinished work is touched or tested.
-  copy=${XDG_CACHE_HOME:-$HOME/.cache}/acasa-checks/$2
-  mkdir -p "$(dirname "$copy")"
-  exec 9> "$copy.lock"
-  flock -n 9 || stop "Another check of $2 is running."
   [ -d "$copy" ] || git clone --quiet "https://github.com/$repo.git" "$copy"
   cd "$copy"
   git fetch --quiet --prune origin '+refs/heads/*:refs/remotes/origin/*'
   # Tests what main will be after the merge.
+  git cat-file -e "$head" 2> /dev/null || stop 'A newer commit was just pushed. Start again.'
   git checkout --quiet --force --detach "$main"
-  git clean -qfd
+  # Nothing from an earlier check may help this one, except large downloads with their own checksums.
+  git clean -qffdx -e /.dev/vm
   if ! git -c user.name=acasa -c user.email=checks@acasa.invalid merge --quiet --no-edit "$head"; then
     git merge --abort || true
     status Checks failure 'Does not fit together with main'
@@ -90,8 +102,9 @@ check)
   mise trust --quiet mise.toml
   status Checks pending "Running with main at ${main:0:12}"
   log=$copy.log
-  if "$tools/checks.sh" > "$log" 2>&1; then
+  if "$tools/checks.sh" > "$log" 2>&1 9>&-; then
     status Checks success "Passed with main at ${main:0:12}"
+    grep '^! ' "$log" || true
     echo "✓ All checks passed at $head. The log is in $log"
   else
     status Checks failure "Failed with main at ${main:0:12}"
@@ -123,11 +136,17 @@ merge)
   [ "$(field 'any(.labels[]; .name == "hold")')" = false ] || stop 'The label "hold" is set.'
   # GitHub would copy the whole description, with its links to chats, into the commit.
   # Only the problem, the approach and who helped belong there.
-  message=$(field '.body // ""' | tr -d '\r' | awk '/^## /{keep = /^## (Problem|Approach)$/} keep')
+  if [ "$(field .user.login)" = 'renovate[bot]' ]; then
+    message='Update of a dependency by Renovate.'
+  else
+    message=$(field '.body // ""' | tr -d '\r' | sed '/<!--/,/-->/d' \
+      | awk '/^```/{code = !code} !code && /^## /{keep = /^## +(Problem|Approach):? *$/} keep')
+    grep -qv '^## \|^ *$' <<< "$message" || stop 'The description has no text under "## Problem" and "## Approach".'
+  fi
   helpers=$(gh api --paginate "repos/$repo/pulls/$number/commits" --jq '.[].commit.message' \
     | grep -iE '^Co-authored-by: ' | sort -fu || true)
   message=$(printf '%s\n\n%s' "$message" "$helpers")
-  ! grep -qiE 'claude\.ai|claude-session' <<< "$(field .title) $message" \
+  ! grep -qiE 'claude\.ai|claude-session|claude\.com/share|chatgpt\.com|gemini\.google|aistudio\.google' <<< "$(field .title) $message" \
     || stop 'The title, problem or approach has a link to a chat. It would end up in the commit.'
   gh pr merge "$number" -R "$repo" --squash --match-head-commit "$head" \
     --subject "$(field .title) (#$number)" --body "$message"

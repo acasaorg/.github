@@ -22,7 +22,7 @@ osv-scanner scan source --recursive --allow-no-lockfiles . || problem 'known vul
 
 # "make verify" is "make check" and the slow checks. Not every repository has slow ones.
 goal=check
-grep -q '^verify:' Makefile && goal=verify
+if grep -q '^verify:' Makefile; then goal=verify; else echo '! No "make verify" here, so only "make check" runs'; fi
 make "$goal" || problem "make $goal"
 
 [ "$failed" = 0 ] && echo "✓ All checks passed"

@@ -7,7 +7,7 @@ How the repositories of acasa are set up, and what has to happen before they bec
 - **Code that must change together lives together.** When a service gets its own repository is in the [overview](https://github.com/acasaorg/acasa/blob/main/docs/architecture/overview.md) of `acasa`.
 - Never overwrite or delete an existing repository. Create one only after a clear yes from the owner.
 - New repositories start private. The owner makes them public after settling the name.
-- Settings: squash merge only, branches deleted after merging. No repository has a GitHub Actions workflow.
+- Settings: squash merge only, branches deleted after merging. None may have a GitHub Actions workflow.
 - Everything is public on GitHub in the end, in one organisation, [acasaorg](https://github.com/acasaorg).
 
 **READMEs** are short, honest about the state of the project, and without invented screenshots, badges or feature claims.
