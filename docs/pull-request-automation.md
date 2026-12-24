@@ -2,7 +2,7 @@
 
 A workflow labels each pull request by size and risk. After the checks pass, an AI reviews it, and merges it when nothing must be fixed. That includes red changes, by decision of the owner on 23 December 2026. The workflow is [`pull-request.yml`](../.github/workflows/pull-request.yml).
 
-**Not proven yet.** It has never run on GitHub. The review and the merge start once the secret below exists. So far only this repository calls the workflow. The others follow after it has worked here.
+**Only half of it is proven.** The labels work. The review and the merge have never run on GitHub, and start once the secret below exists. So far only this repository and `acasa` call the workflow. The others follow after it has worked there.
 
 ## What happens
 
