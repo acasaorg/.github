@@ -16,11 +16,7 @@ How the repositories of acasa are set up, and what has to happen before they bec
 
 ## Licences
 
-| Repository | Licence |
-| --- | --- |
-| `acasa` | AGPL-3.0-or-later. `sdk/` will have its own Apache-2.0 `LICENSE`. `api/openapi.json` carries an Apache-2.0 notice, and `design/tokens.json` will |
-| `acasa-os` | AGPL-3.0-or-later |
-| All others | Apache-2.0 |
+Everything is AGPL-3.0-or-later, in every repository. Apps in the catalogue keep their own licences.
 
 ## Going public
 

@@ -35,4 +35,4 @@ It needs a `mise.toml` that pins the tools it uses, among them `osv-scanner`, a 
 
 ## Licence
 
-[Apache-2.0](LICENSE)
+[AGPL-3.0-or-later](LICENSE)
