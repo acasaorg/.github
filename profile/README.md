@@ -1,14 +1,14 @@
 # acasa
 
-acasa turns a Linux server into a home cloud: apps, files, backups and remote access behind one calm home screen.
+acasa is a community-driven open source project for home servers. It turns a Linux server into a home cloud: apps, files, backups and remote access behind one calm home screen.
 
-> **In early development, not ready for real data.** Nothing can be installed yet. The points below say what we are building, not what works today.
+> **In early development, not ready for real data.** There is no release yet. The points below say what we are building, not what works today.
 
 ## Why acasa
 
 1. **Every app update is tested before you get it**, and rolls back cleanly, code and data together, if it still goes wrong.
 2. **Remote access is part of the product.** It starts with Tailscale and is designed for other providers to follow.
-3. **It installs on a server you already have**: Debian or Ubuntu, amd64 or arm64. It still starts when Docker or a data disk is down.
+3. **It installs on a server you already have**: tested on Debian and Ubuntu, allowed on other systems with systemd, amd64 or arm64. It still starts when Docker or a data disk is down.
 4. **It is built to be looked after and extended**: diagnostics that an AI assistant can use, clear versioned contracts, and a fast companion app.
 
 ## Projects
@@ -17,7 +17,7 @@ acasa turns a Linux server into a home cloud: apps, files, backups and remote ac
 
 | Repository | What it is | State |
 | --- | --- | --- |
-| [`acasa`](https://github.com/acasaorg/acasa) | The server: core programs, web interface, installer and plugin SDK | Started. The programs start, stop and answer health checks. No installer or SDK yet |
+| [`acasa`](https://github.com/acasaorg/acasa) | The server: core programs, web interface, installer and plugin SDK | Started. The programs start, stop and answer health checks. It installs on any Linux server with systemd, but there is no release yet |
 | [`acasa-apps`](https://github.com/acasaorg/acasa-apps) | The app catalogue and its upgrade tests | Started. One example app, no upgrade tests yet |
 
 **Clients**
